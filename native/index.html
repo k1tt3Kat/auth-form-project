@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новогодняя авторизация</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+    
+    <div id="snow" aria-hidden="true"></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<div class="rhinestones" aria-hidden="true">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+  <header>
+    <p>Пусть сбудется самое заветное...</p>
+  </header>
+
+  <main>
+    <h1>Привет!</h1>
+    <p>Войди, чтобы начать праздник</p>
+
+    <form>
+      <div>
+        <label for="email">электронная почта</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="password">пароль</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <label>
+        <input type="checkbox" name="remember">
+        запомнить меня
+      </label>
+
+      <button type="submit">войти</button>
+    </form>
+    <div class="effects-controls">
+  <button type="button" id="party-button">
+    хлопушка 
+  </button>
+
+  <button type="button" id="snow-button" aria-pressed="true">
+    снежинки: вкл.
+  </button>
+</div>
+
+<p id="party-message" class="party-message" role="status"></p>
+  </main>
+
+  <footer>
+    <p>Сделано с новогодним настроением ♡</p>
+  </footer>
+</body>
+</html>
