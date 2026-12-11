@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Новогодняя авторизация</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="snow" aria-hidden="true"></div>
+    <div id="confetti" aria-hidden="true"></div>
+
+    <div class="rhinestones" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <header>
+      <p>Пусть сбудется самое заветное...</p>
+    </header>
+
+    <main>
+      <h1>Привет!</h1>
+      <p id="login-intro">Войди, чтобы начать праздник</p>
+
+      <section id="welcome-screen" aria-label="Твой профиль" hidden>
+        <p>Ты вошла! С праздником ♡</p>
+        <p id="profile-email"></p>
+        <p id="session-notice" class="party-message" role="status" aria-live="polite"></p>
+        <button id="logout-button" type="button">Выйти</button>
+      </section>
+
+      <form method="post" aria-label="Вход">
+        <div class="social-login" role="group" aria-label="Учебный вход через соцсети">
+          <button type="button" data-provider="VK">VK · демо</button>
+          <button type="button" data-provider="Telegram">Telegram · демо</button>
+        </div>
+
+        <div>
+          <label for="email">электронная почта</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            maxlength="254"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="password">пароль</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            minlength="8"
+            maxlength="128"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <label>
+          <input type="checkbox" name="remember" />
+          запомнить меня
+        </label>
+
+        <button type="submit">войти</button>
+        <p
+          id="login-message"
+          class="party-message"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></p>
+      </form>
+
+      <div class="effects-controls">
+        <button type="button" id="snow-button" aria-pressed="true">Снег: вкл.</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>Сделано с новогодним настроением ♡</p>
+    </footer>
+  </body>
+</html>
