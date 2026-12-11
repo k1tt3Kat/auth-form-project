@@ -5,21 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Новогодняя авторизация</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="social.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-    
-    <div id="snow" aria-hidden="true"></div>
-<div id="confetti" aria-hidden="true"></div>
+  <div id="snow" aria-hidden="true"></div>
+  <div id="confetti" aria-hidden="true"></div>
 
-<div class="rhinestones" aria-hidden="true">
-  <span></span>
-  <span></span>
-  <span></span>
-  <span></span>
-  <span></span>
-  <span></span>
-</div>
+  <div class="rhinestones" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
   <header>
     <p>Пусть сбудется самое заветное...</p>
   </header>
@@ -28,7 +29,12 @@
     <h1>Привет!</h1>
     <p>Войди, чтобы начать праздник</p>
 
-    <form>
+    <form method="post" aria-label="Вход">
+      <div class="social-login" role="group" aria-label="Учебный вход через соцсети">
+        <button type="button" data-provider="VK">VK · демо</button>
+        <button type="button" data-provider="Telegram">Telegram · демо</button>
+      </div>
+
       <div>
         <label for="email">электронная почта</label>
         <input
@@ -58,17 +64,12 @@
 
       <button type="submit">войти</button>
     </form>
+
     <div class="effects-controls">
-  <button type="button" id="party-button">
-    хлопушка 
-  </button>
-
-  <button type="button" id="snow-button" aria-pressed="true">
-    снежинки: вкл.
-  </button>
-</div>
-
-<p id="party-message" class="party-message" role="status"></p>
+      <button type="button" id="snow-button" aria-pressed="true">
+        Снег: вкл.
+      </button>
+    </div>
   </main>
 
   <footer>

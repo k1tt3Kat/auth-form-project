@@ -1,0 +1,18 @@
+.social-login {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.social-login button {
+  min-width: 0;
+  padding: 12px 6px;
+  border: 1px solid #dfb4cc;
+  background: #ffe4f1;
+  color: #713454;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.social-login button:hover {
+  background: #ffd2e8;
+  box-shadow: none;
+}
