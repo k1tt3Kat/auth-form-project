@@ -1,0 +1,370 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #713454;
+  background-color: #e4f2f7;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+
+  background-image:
+    linear-gradient(90deg, transparent 25%, rgb(255 224 239 / 35%) 65%, rgb(255 224 239 / 75%)),
+    url('/images/pinkie.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+header,
+footer {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 420px);
+  text-align: center;
+}
+
+header p,
+footer p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 420px);
+  margin-block: auto;
+  padding: 38px;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 30px;
+  background-color: #ffe4f1;
+  background-image:
+    linear-gradient(rgb(255 246 252 / 84%), rgb(255 246 252 / 84%)), url('/images/glitter.jpg');
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 20px 70px rgb(143 65 108 / 16%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: appear 700ms ease-out both;
+}
+
+h1 {
+  margin: 0 0 10px;
+  color: #c23881;
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 7vw, 56px);
+  font-weight: normal;
+}
+
+main > p {
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+
+form {
+  display: grid;
+  gap: 20px;
+}
+
+form > div {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+input[type='email'],
+input[type='password'] {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 1px solid #dfb4cc;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 85%);
+  color: #713454;
+  font: inherit;
+  transition:
+    border-color 200ms,
+    box-shadow 200ms;
+}
+
+input[type='email']:hover,
+input[type='password']:hover {
+  border-color: #c23881;
+}
+
+input:focus-visible {
+  outline: 3px solid #c23881;
+  outline-offset: 3px;
+}
+
+form > label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #c23881;
+  cursor: pointer;
+}
+
+button {
+  min-height: 50px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 16px;
+  background: #c23881;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgb(194 56 129 / 22%);
+  transition:
+    transform 200ms,
+    background-color 200ms,
+    box-shadow 200ms;
+}
+
+button:hover {
+  background: #a9286c;
+  box-shadow: 0 12px 25px rgb(194 56 129 / 30%);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid #713454;
+  outline-offset: 4px;
+}
+
+.effects-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.effects-controls button {
+  flex: 1;
+  min-height: 42px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+#snow-button {
+  background: #ffe4f1;
+  color: #713454;
+  border: 1px solid #dfb4cc;
+  box-shadow: none;
+}
+
+.party-message {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.party-message:empty {
+  display: none;
+}
+
+#snow,
+#confetti,
+.rhinestones {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#snow {
+  z-index: 10;
+}
+
+#snow[hidden] {
+  display: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 5px rgb(255 255 255 / 60%);
+  animation: snowfall linear infinite;
+}
+
+#confetti {
+  z-index: 20;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 13px;
+}
+
+.rhinestones {
+  z-index: 2;
+}
+
+.rhinestones span {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  background: center / contain no-repeat;
+}
+
+.rhinestones span:nth-child(1) {
+  left: 3%;
+  top: 15%;
+  background-image: url('/images/heart.png');
+}
+
+.rhinestones span:nth-child(2) {
+  right: 3%;
+  top: 8%;
+  background-image: url('/images/moon.png');
+}
+
+.rhinestones span:nth-child(3) {
+  left: 5%;
+  top: 65%;
+  background-image: url('/images/flower.png');
+}
+
+.rhinestones span:nth-child(4) {
+  right: 2%;
+  top: 48%;
+  background-image: url('/images/aqua-heart.png');
+}
+
+.rhinestones span:nth-child(5) {
+  left: 35%;
+  bottom: 5%;
+  background-image: url('/images/purple-star.png');
+}
+
+.rhinestones span:nth-child(6) {
+  right: 4%;
+  bottom: 7%;
+  background-image: url('/images/gold-star.png');
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(var(--drift), calc(100vh + 40px), 0);
+  }
+}
+
+@media (max-width: 700px) {
+  #root {
+    padding: 24px 18px;
+    align-items: center;
+  }
+
+  main {
+    padding: 28px 24px;
+  }
+
+  .rhinestones span {
+    width: 32px;
+    height: 32px;
+  }
+
+  .rhinestones span:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main {
+    animation: none;
+  }
+
+  input,
+  button {
+    transition: none;
+  }
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 32px 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+}
+.social-login {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.social-login button {
+  min-width: 0;
+  padding: 12px 6px;
+  border: 1px solid #dfb4cc;
+  background: #ffe4f1;
+  color: #713454;
+  font-size: 14px;
+  box-shadow: none;
+}
+.social-login button:hover {
+  background: #ffd2e8;
+  box-shadow: none;
+}
+.welcome-screen {
+  display: grid;
+  gap: 20px;
+}
+.welcome-screen p {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+input[aria-invalid='true'] {
+  border-color: #9c1758;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+@media (max-width: 700px) {
+  #root {
+    padding: 24px 18px;
+    align-items: center;
+  }
+}
